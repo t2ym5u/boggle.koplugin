@@ -157,8 +157,8 @@ function PartyScreen:_onTick(gen)
     local remaining = self:_remaining()
     if self.timer_widget and self.timer_widget.text ~= mmss(remaining) then
         self.timer_widget:setText(mmss(remaining))
-        local frame = self.timer_frame
-        UIManager:setDirty(self, function() return "fast", frame.dimen end)
+        -- Fixed-size frame: repaint it alone, not the whole screen.
+        self:repaintPart(self.timer_frame)
     end
     if remaining <= 0 then
         self:onSolutions()
